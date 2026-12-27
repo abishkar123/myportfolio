@@ -1,15 +1,29 @@
 @import "tailwindcss";
 
+/* A flat-colour travel poster of Sydney. The page runs from dawn to night. */
 @theme {
-  --color-base: #0a0f0d;
-  --color-surface: #101716;
-  --color-edge: #1f2c29;
-  --color-ink: #e7ece9;
-  --color-ink-muted: #93a39d;
-  --color-accent: #34d399;
-  --color-accent-2: #22d3ee;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-inter), sans-serif;
+  --color-ink: #1d1548;
+  --color-ink-muted: #443a72;
+  --color-sail: #fffaf0;
+  --color-dawn: #f79fb4;
+  --color-sun: #ffc23d;
+  --color-sandstone: #f9cf86;
+  --color-harbour: #0b6c8a;
+  --color-jacaranda: #7650c9;
+  --color-waratah: #dc2b45;
+
+  --color-ground: var(--color-sandstone);
+  --color-paper: var(--color-sail);
+  --color-signal: var(--color-sun);
+  --color-rule: #c99a4f;
+
+  --color-line-blue: #0a5fc4;
+  --color-line-green: #0a7a48;
+  --color-line-magenta: #b81f7d;
+  --color-line-teal: #00808f;
+  --color-line-violet: #6b3fc0;
+  --color-line-orange: #dc2b45;
+  --font-sans: var(--font-overpass), system-ui, sans-serif;
 }
 
 html {
@@ -18,57 +32,150 @@ html {
 }
 
 body {
-  background-color: var(--color-base);
-  background-image:
-    radial-gradient(55rem 28rem at 90% -5%, rgba(34, 211, 238, 0.08), transparent 60%),
-    radial-gradient(45rem 26rem at -10% 35%, rgba(52, 211, 153, 0.07), transparent 60%);
+  background-color: var(--color-ink);
   color: var(--color-ink);
 }
 
-.dot-grid {
-  background-image: radial-gradient(rgba(147, 163, 157, 0.18) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
 }
 
-.gradient-text {
-  background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-sail), 0 0 0 9px var(--color-sail);
 }
 
-.reveal {
+.poster-type {
+  font-family: var(--font-anybody), var(--font-overpass), sans-serif;
+  font-weight: 900;
+  font-stretch: 72%;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.sign-type {
+  font-family: var(--font-anybody), var(--font-overpass), sans-serif;
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1.05;
+}
+
+.text-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* Hero: the train pulls onto the bridge once, on load. */
+.hero-train {
+  animation: arrive 3.2s cubic-bezier(0.15, 0.6, 0.2, 1) both;
+}
+
+@keyframes arrive {
+  from {
+    transform: translateX(-900px);
+  }
+}
+
+/* Steps in a project, as stops on a line. */
+.stops li {
+  position: relative;
+  padding: 0 0 0.9rem 2rem;
+}
+
+.stops li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0.6rem;
+  bottom: -0.6rem;
+  width: 6px;
+  background: var(--color-sun);
+}
+
+.stops li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  width: 18px;
+  height: 18px;
+  border: 4px solid var(--color-sun);
+  border-radius: 50%;
+  background: var(--color-jacaranda);
+}
+
+/* The ride: scroll position drives these variables from Journey.tsx. */
+.ride {
+  --stop-gap: 150vw;
+  --train-x: 50vw;
+}
+
+.ride-card {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
 }
 
-.reveal.visible {
+.ride-card[data-active="true"] {
   opacity: 1;
   transform: none;
 }
 
-@keyframes blink {
-  50% {
-    opacity: 0;
+/* Short phones: keep the train visible below the card. */
+@media (max-width: 767px) and (min-height: 620px) and (max-height: 779px) {
+  .ride-card li:nth-child(n + 3) {
+    display: none;
   }
 }
 
-.caret {
-  animation: blink 1s step-end infinite;
+/* Too short to pin a scene, or motion is unwelcome: a plain list instead. */
+@media (prefers-reduced-motion: reduce), (max-height: 619px) {
+  .ride {
+    height: auto !important;
+    background: var(--color-harbour);
+  }
+
+  .ride-stage {
+    position: static !important;
+    height: auto !important;
+    padding: 6rem 0 5rem;
+  }
+
+  .ride-scene {
+    display: none;
+  }
+
+  .ride-cards {
+    position: static !important;
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .ride-card {
+    position: static !important;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .caret {
+
+  .hero-train {
     animation: none;
   }
 }

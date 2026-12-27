@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Anybody, Overpass } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const sora = Sora({ subsets: ["latin"], variable: "--font-sora" });
+const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass" });
+// The width axis lets headlines go from poster-condensed to sign-wide.
+const anybody = Anybody({ subsets: ["latin"], variable: "--font-anybody", axes: ["wdth"] });
 
 export const metadata: Metadata = {
-  title: "Abishkar Rai | Software Engineer",
+  title: "Abishkar Rai, Software Engineer in Sydney",
   description:
-    "Abishkar Rai — Software Engineer in Sydney building full-stack, cloud, and AI-powered applications with TypeScript, React, Next.js, Node.js, and AWS.",
+    "Abishkar Rai is a software engineer in Sydney who builds AI agents, APIs and release pipelines for FinTech lending with TypeScript, C#, Azure and AWS.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
+    <html lang="en" className={`${overpass.variable} ${anybody.variable}`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );

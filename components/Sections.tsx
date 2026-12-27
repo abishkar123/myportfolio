@@ -1,80 +1,158 @@
-import Image from "next/image";
-import Reveal from "./Reveal";
-import TypedText from "./TypedText";
-import { site, experience, skills, projects } from "@/lib/data";
+import RouteMap from "./RouteMap";
+import { LighthousePoster, PaperBoatPoster, TextSunsetPoster } from "./Posters";
+import { Bridge, OperaHouse, Skyline, Train } from "./Scenery";
+import { dsaRepo, education, mortgageIQ, projects, site, skills } from "@/lib/data";
 
-function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
+const wrap = "relative mx-auto max-w-7xl px-5 sm:px-8";
+const heading = "poster-type text-5xl sm:text-7xl";
+
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Reveal className="mb-12 text-center">
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
-      <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">{title}</h2>
-    </Reveal>
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-link">
+      {children}
+    </a>
   );
 }
 
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden">
-      <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden />
-      <div className="relative mx-auto flex min-h-[calc(100vh-4.5rem)] max-w-6xl flex-col-reverse items-center justify-center gap-12 px-6 py-16 lg:flex-row lg:justify-between">
-        <Reveal className="max-w-2xl text-center lg:text-left">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">
-            Hi, my name is
-          </p>
-          <h1 className="mt-3 font-display text-5xl font-bold sm:text-6xl lg:text-7xl">
-            Abishkar <span className="gradient-text">Rai</span>.
-          </h1>
-          <h2 className="mt-4 font-display text-2xl font-semibold text-ink-muted sm:text-3xl">
-            I build <TypedText />
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-ink-muted lg:mx-0">{site.tagline}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
-            <a
-              href="#projects"
-              className="rounded-full bg-gradient-to-r from-accent to-accent-2 px-7 py-3 font-semibold text-[#0a0f0d] transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/25"
-            >
-              View My Work
-            </a>
-            <a
-              href="#contact"
-              className="rounded-full border border-accent px-7 py-3 font-semibold text-accent transition hover:-translate-y-0.5 hover:bg-accent/10"
-            >
-              Get In Touch
-            </a>
-          </div>
-          <div className="mt-8 flex justify-center gap-4 lg:justify-start">
-            <a href={site.linkedin} target="_blank" aria-label="LinkedIn">
-              <Image
-                src="/assets/linkedin.png"
-                alt="LinkedIn"
-                width={32}
-                height={32}
-                className="invert-[0.85] transition hover:-translate-y-1"
-              />
-            </a>
-            <a href={site.github} target="_blank" aria-label="GitHub">
-              <Image
-                src="/assets/github.png"
-                alt="GitHub"
-                width={32}
-                height={32}
-                className="invert-[0.85] transition hover:-translate-y-1"
-              />
-            </a>
-          </div>
-        </Reveal>
-        <Reveal delay={120} className="shrink-0">
-          <div className="rounded-full bg-gradient-to-br from-accent to-accent-2 p-1.5 shadow-[0_0_60px_rgba(52,211,153,0.25)]">
-            <Image
-              src="/assets/profile-pic.png"
-              alt="Abishkar Rai"
-              width={340}
-              height={340}
-              priority
-              className="h-64 w-64 rounded-full object-cover sm:h-80 sm:w-80"
-            />
-          </div>
-        </Reveal>
+    <section className="relative flex min-h-svh flex-col overflow-hidden bg-dawn pb-[30rem] md:min-h-[max(100svh,calc(44vw+15rem))] md:pb-72">
+      <svg
+        viewBox="0 0 1600 900"
+        role="img"
+        aria-label="Illustration of Sydney Harbour at dawn. Abishkar's portrait is inside the rising sun, and a train crosses the Harbour Bridge."
+        className="absolute bottom-0 right-0 w-[max(100%,62rem)] max-w-none overflow-visible"
+      >
+        <circle cx="1240" cy="400" r="640" fill="#f9b1b4" />
+        <circle cx="1240" cy="400" r="460" fill="#fbc5ae" />
+        <circle cx="1240" cy="400" r="320" fill="#fdd9a0" />
+        <circle cx="1240" cy="400" r="222" fill="#ffc23d" />
+        <image
+          href="/assets/portrait.png"
+          x="1018"
+          y="178"
+          width="444"
+          height="444"
+        />
+        <path d="M-400,660 Q-100,600 180,640 T620,620 T1040,650 T1420,600 T2000,640 V900 H-400 Z" fill="#b45a9a" />
+        <g transform="translate(70 700)">
+          <Bridge fill="#7650c9" pylon="#5b3aa8" />
+        </g>
+        <svg x="150" y="614" width="640" height="80" className="overflow-visible">
+          <g className="hero-train">
+            <Train width="640" height="80" />
+          </g>
+        </svg>
+        <rect x="-600" y="692" width="2800" height="18" fill="#1d1548" />
+        <rect x="-600" y="770" width="2800" height="400" fill="#0b6c8a" />
+        <g transform="translate(1010 782) scale(1.1)">
+          <OperaHouse sail="#fffaf0" shade="#f79fb4" base="#1d1548" />
+        </g>
+        <g fill="#ffc23d">
+          <rect x="1120" y="812" width="250" height="9" rx="4.5" />
+          <rect x="1170" y="838" width="180" height="9" rx="4.5" />
+          <rect x="1100" y="864" width="210" height="9" rx="4.5" />
+        </g>
+        <g fill="#3d9ab3">
+          <rect x="160" y="818" width="220" height="8" rx="4" />
+          <rect x="420" y="846" width="150" height="8" rx="4" />
+          <rect x="700" y="826" width="190" height="8" rx="4" />
+          <rect x="60" y="872" width="170" height="8" rx="4" />
+        </g>
+      </svg>
+
+      <div className="relative w-full px-5 pt-28 sm:px-8 md:pt-32 xl:px-[7.75vw]">
+        <h1 className="poster-type text-[clamp(2.9rem,5.9vw,9rem)] md:max-w-[56vw] md:portrait:max-w-none md:portrait:text-[10.5vw]">
+          Abishkar&nbsp;Rai builds AI agents that know when to ask a human.
+        </h1>
+        <p className="mt-5 max-w-[40ch] text-lg font-semibold md:text-xl">
+          I&apos;m a software and DevOps engineer at Mortgage House in Sydney.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function MortgageIQ() {
+  return (
+    <section id="mortgageiq" className="relative bg-sandstone pb-24">
+      {/* Harbour floor: the water above meets the rock the tunnels run through. */}
+      <svg viewBox="0 0 1600 150" preserveAspectRatio="none" className="-mt-px block h-24 w-full sm:h-36" aria-hidden="true">
+        <rect width="1600" height="150" fill="#0b6c8a" />
+        <path d="M0,70 Q200,20 420,64 T860,60 T1240,76 T1600,44 V150 H0 Z" fill="#c4692f" />
+        <path d="M0,104 Q240,60 520,98 T1020,92 T1600,86 V150 H0 Z" fill="#e59a4c" />
+        <path d="M0,136 Q300,98 640,128 T1200,122 T1600,126 V151 H0 Z" fill="#f9cf86" />
+      </svg>
+      <div className={`${wrap} pt-12`}>
+        <h2 className={heading}>Under the harbour, MortgageIQ</h2>
+        <p className="mt-5 max-w-[60ch] text-lg sm:text-xl">
+          A multi-agent system I built to answer home loan questions. Pick one and follow it
+          through the tunnels.
+        </p>
+        <div className="mt-12">
+          <RouteMap />
+        </div>
+        <p className="mt-6 max-w-[80ch] text-ink-muted">
+          This demo runs in your browser. The calculator and eligibility results use rules from the
+          MortgageIQ code, and the other answers are pre-written. It isn&apos;t financial advice.
+        </p>
+        <p className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+          <ExternalLink href={mortgageIQ.live}>Open the live app</ExternalLink>
+          <ExternalLink href={mortgageIQ.code}>Read the code</ExternalLink>
+        </p>
+
+        <dl className="mt-20 grid gap-x-12 gap-y-10 md:grid-cols-2">
+          {mortgageIQ.decisions.map((d) => (
+            <div key={d.title}>
+              <dt className="sign-type text-xl">{d.title}</dt>
+              <dd className="mt-2 max-w-[56ch] text-lg">{d.body}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-10 text-ink-muted">Built with {mortgageIQ.stack}.</p>
+      </div>
+    </section>
+  );
+}
+
+const art = [LighthousePoster, PaperBoatPoster, TextSunsetPoster];
+
+export function Projects() {
+  return (
+    <section id="projects" className="bg-jacaranda py-24 text-white">
+      <div className={wrap}>
+        <h2 className={heading}>More projects</h2>
+        <div className="mt-14 grid gap-x-10 gap-y-20 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p, i) => {
+            const Art = art[i];
+            return (
+              <article key={p.title}>
+                <div className="bg-sail p-3 text-ink">
+                  <Art />
+                  <h3 className="poster-type px-1 pb-2 pt-5 text-[2.6rem]">{p.title}</h3>
+                </div>
+                <p className="mt-7 text-lg">{p.description}</p>
+                <ol className="stops mt-6 font-bold">
+                  {p.stops.map((stop) => (
+                    <li key={stop}>{stop}</li>
+                  ))}
+                </ol>
+                <p className="mt-6">{p.stack}</p>
+                <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+                  {p.links.map((l) => (
+                    <ExternalLink key={l.href} href={l.href}>
+                      {l.label}
+                    </ExternalLink>
+                  ))}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+        <p className="mt-20 text-lg">
+          I also keep my{" "}
+          <ExternalLink href={dsaRepo}>algorithm solutions in JavaScript</ExternalLink> on GitHub.
+        </p>
       </div>
     </section>
   );
@@ -82,211 +160,91 @@ export function Hero() {
 
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl px-6 py-24">
-      <SectionHeading eyebrow="Get To Know More" title="About Me" />
-      <div className="flex flex-col items-center gap-12 lg:flex-row">
-        <Reveal className="shrink-0">
-          <div className="flex h-80 w-80 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent-2 shadow-2xl">
-            <span className="font-display text-7xl font-bold text-[#0a0f0d]">AR</span>
-          </div>
-        </Reveal>
-        <Reveal delay={120}>
-          <div className="space-y-4 text-ink-muted">
+    <section id="about" className="bg-ink py-24 text-sail">
+      <div className={`${wrap} grid gap-16 lg:grid-cols-2`}>
+        <div>
+          <h2 className={heading}>About me</h2>
+          <div className="mt-8 max-w-[60ch] space-y-5 text-lg sm:text-xl">
             <p>
-              I&apos;m a Software Engineer in Sydney who enjoys turning complex problems into
-              clean, user-centric products. I&apos;ve shipped responsive real estate platforms,
-              EdTech features, and AI-powered tools — working across the stack from React and
-              Next.js frontends to Node.js APIs deployed on AWS.
+              I work in FinTech lending, on the APIs, partner integrations and release pipelines
+              behind a loan platform, and on the AI agent its credit assessors use.
             </p>
             <p>
-              Lately I&apos;ve been deep in the AI space: building RAG applications, AI
-              customer-service agents with LangChain and vector databases, and automation
-              workflows that save teams real time. I care about performance, clean architecture,
-              and code reviews that make the whole team better.
+              I care most about reliability, security and automation: shorter release cycles,
+              stronger authentication, and AI that takes manual work out of regulated systems.
             </p>
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-edge bg-surface p-6 text-center">
-              <h3 className="font-display font-semibold">Experience</h3>
-              <p className="mt-1 text-sm text-ink-muted">
-                3+ years
-                <br />
-                Full-Stack Development
-              </p>
-            </div>
-            <div className="rounded-2xl border border-edge bg-surface p-6 text-center">
-              <h3 className="font-display font-semibold">Education</h3>
-              <p className="mt-1 text-sm text-ink-muted">
-                Bachelor of IT — Software Development
-                <br />
-                Federation University, Sydney
-              </p>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-export function Experience() {
-  return (
-    <section id="experience" className="mx-auto max-w-4xl px-6 py-24">
-      <SectionHeading eyebrow="Where I've Worked" title="Experience" />
-      <div className="relative border-l-2 border-accent/30 pl-8">
-        {experience.map((job, i) => (
-          <Reveal key={job.company} delay={i * 100} className="relative mb-8 last:mb-0">
-            <span className="absolute -left-[41px] top-7 h-3.5 w-3.5 rounded-full bg-gradient-to-br from-accent to-accent-2 ring-4 ring-accent/15" />
-            <article className="rounded-2xl border border-edge bg-surface p-7 transition hover:-translate-y-1 hover:border-accent">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-lg font-semibold">
-                  {job.role} · {job.company}
-                </h3>
-                <span className="text-sm font-semibold text-accent">{job.period}</span>
+          <h3 className="sign-type mt-12 text-xl">Education and certifications</h3>
+          <p className="mt-3 text-lg">
+            {education.degree}
+            <br />
+            {education.school}
+          </p>
+          <ul className="mt-4 text-lg">
+            {education.certifications.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className={heading}>Skills</h2>
+          <dl className="mt-8 border-t-4 border-sun">
+            {skills.map((s) => (
+              <div key={s.group} className="grid gap-1 border-b border-white/25 py-4 sm:grid-cols-[9rem_1fr]">
+                <dt className="font-extrabold text-sun">{s.group}</dt>
+                <dd>{s.items.join(", ")}</dd>
               </div>
-              <p className="mt-1 text-sm text-ink-muted">{job.location}</p>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-ink-muted">
-                {job.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </article>
-          </Reveal>
-        ))}
+            ))}
+          </dl>
+        </div>
       </div>
-    </section>
-  );
-}
-
-export function Skills() {
-  return (
-    <section id="skills" className="mx-auto max-w-6xl px-6 py-24">
-      <SectionHeading eyebrow="What I Work With" title="Skills" />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((group, i) => (
-          <Reveal key={group.group} delay={i * 80}>
-            <div className="h-full rounded-2xl border border-edge bg-surface p-6 transition hover:-translate-y-1 hover:border-accent">
-              <h3 className="font-display font-semibold">{group.group}</h3>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-medium"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export function Projects() {
-  return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-24">
-      <SectionHeading eyebrow="Things I've Built" title="Projects" />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, i) => (
-          <Reveal key={project.title} delay={i * 100}>
-            <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-edge bg-surface transition hover:-translate-y-1.5 hover:border-accent">
-              <div className="flex flex-1 flex-col gap-4 p-6">
-                <h3 className="font-display text-lg font-semibold">{project.title}</h3>
-                <p className="flex-1 text-sm text-ink-muted">{project.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-medium"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-3">
-                  {project.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      className="rounded-full border border-accent px-4 py-1.5 text-sm font-semibold text-accent transition hover:bg-accent/10"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-      <Reveal className="mt-12 text-center">
-        <a
-          href={site.github}
-          target="_blank"
-          className="inline-block rounded-full bg-gradient-to-r from-accent to-accent-2 px-7 py-3 font-semibold text-[#0a0f0d] transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/25"
-        >
-          See More on GitHub
-        </a>
-      </Reveal>
     </section>
   );
 }
 
 export function Contact() {
-  const cards = [
-    { label: site.email, href: `mailto:${site.email}`, icon: "/assets/email.png" },
-    { label: site.phone, href: site.phoneHref },
-    { label: "LinkedIn", href: site.linkedin, icon: "/assets/linkedin.png" },
-    { label: "GitHub", href: site.github, icon: "/assets/github.png" },
-  ];
-
   return (
-    <section id="contact" className="mx-auto max-w-5xl px-6 py-24">
-      <SectionHeading eyebrow="Get In Touch" title="Contact Me" />
-      <Reveal className="-mt-6 mb-10 text-center">
-        <p className="mx-auto max-w-xl text-ink-muted">
-          I&apos;m open to new opportunities, collaborations, and interesting projects. Whether
-          you have a question or just want to say hi, my inbox is always open.
+    <footer id="contact" className="relative overflow-hidden bg-[#32246e] pb-72 pt-24 text-sail sm:pb-96">
+      <div className={wrap}>
+        <h2 className={heading}>Talk to me</h2>
+        <p className="mt-5 max-w-[56ch] text-lg sm:text-xl">
+          I&apos;m open to new roles, collaborations and interesting projects. Email is the quickest
+          way to reach me.
         </p>
-      </Reveal>
-      <Reveal delay={120}>
-        <div className="flex flex-wrap justify-center gap-4">
-          {cards.map((card) => (
-            <a
-              key={card.label}
-              href={card.href}
-              target={card.href.startsWith("http") ? "_blank" : undefined}
-              className="flex items-center gap-3 rounded-full border border-edge bg-surface px-6 py-3 font-medium transition hover:-translate-y-1 hover:border-accent"
-            >
-              {card.icon ? (
-                <Image
-                  src={card.icon}
-                  alt=""
-                  width={22}
-                  height={22}
-                  className="invert-[0.85]"
-                />
-              ) : (
-                <span aria-hidden>📞</span>
-              )}
-              {card.label}
-            </a>
-          ))}
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-export function Footer() {
-  return (
-    <footer className="border-t border-edge/60 px-6 py-12 text-center text-sm text-ink-muted">
-      <p>Designed &amp; built by Abishkar Rai · Sydney, NSW</p>
-      <p className="mt-1">© {new Date().getFullYear()} Abishkar Rai. All rights reserved.</p>
+        <p className="mt-10">
+          <a
+            href={`mailto:${site.email}`}
+            className="poster-type break-all text-[clamp(1.9rem,6.5vw,5.5rem)] text-sun underline decoration-4 underline-offset-8 hover:decoration-8"
+          >
+            {site.email}
+          </a>
+        </p>
+        <p className="mt-10 flex flex-wrap gap-x-8 gap-y-4 text-lg">
+          <a href={site.phoneHref} className="text-link">
+            {site.phone}
+          </a>
+          <ExternalLink href={site.linkedin}>LinkedIn</ExternalLink>
+          <ExternalLink href={site.github}>GitHub</ExternalLink>
+          <ExternalLink href={site.resume}>Resume (PDF)</ExternalLink>
+        </p>
+      </div>
+      <svg
+        viewBox="0 0 2160 460"
+        preserveAspectRatio="xMidYMax slice"
+        className="absolute inset-x-0 bottom-0 h-64 w-full sm:h-80"
+        aria-hidden="true"
+      >
+        <g transform="translate(0 390) scale(.68)">
+          <Skyline fill="#1d1548" lights="1" />
+        </g>
+        <g transform="translate(730 390) scale(.68)">
+          <Skyline fill="#1d1548" tower="#1d1548" lights="1" />
+        </g>
+        <g transform="translate(1460 390) scale(.68)">
+          <Skyline fill="#1d1548" lights="1" />
+        </g>
+        <rect y="388" width="2160" height="72" fill="#120c33" />
+      </svg>
     </footer>
   );
 }

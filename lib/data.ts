@@ -2,152 +2,154 @@ export const site = {
   name: "Abishkar Rai",
   role: "Software Engineer",
   location: "Sydney, NSW",
-  email: "raiabishkar0.5@gmail.com",
+  email: "raiabishkar@gmail.com",
   phone: "0416 881 277",
   phoneHref: "tel:+61416881277",
   github: "https://github.com/abishkar123",
   linkedin: "https://www.linkedin.com/in/abishkar-rai",
   resume: "/assets/resume.pdf",
-  tagline:
-    "Software Engineer based in Sydney building high-performance web applications with modern JavaScript frameworks, microservices, and cloud-based solutions — with a strong focus on AI agents, RAG workflows, and LLM integrations.",
 };
-
-export const typedPhrases = [
-  "full-stack applications.",
-  "cloud-native solutions.",
-  "AI agents & RAG apps.",
-  "fast, modern UIs.",
-];
 
 export const experience = [
   {
-    role: "Software Engineer",
+    role: "DevOps Engineer",
     company: "Mortgage House",
-    location: "Sydney, NSW",
-    period: "Current",
+    period: "Aug 2026 to now",
     points: [
-      "Building full-stack and cloud applications with TypeScript and C#.",
-      "Developing AI-assisted features and automating CI/CD pipelines with GitHub Actions.",
-      "Deploying and operating services on Azure and Vercel.",
+      "Moved 30+ pipelines from GitLab to GitHub Actions. Failed releases fell by 80% and manual deployment effort by 90%.",
+      "Removed stored cloud credentials from those pipelines by adding OIDC federation.",
+      "Added SBOM generation, Cosign signing and SonarCloud scanning to every build before release.",
+      "Defined matching development, staging and production environments on Azure with Terraform.",
+      "Set up Azure Monitor alerts and release holds that flag 90% of failures before users report them.",
+    ],
+  },
+  {
+    role: "Software Developer",
+    company: "Mortgage House",
+    period: "June 2025 to Aug 2026",
+    points: [
+      "Built and launched a RAG agent that gives credit assessors cited answers from 500+ policy and lender documents. It cut research time by 30%.",
+      "Launched 4+ FinTech partner integrations, building each REST API in C# and ASP.NET Core.",
+      "Migrated 15+ APIs to Microsoft Entra ID.",
+      "Automated credit assessment for home, personal and business loans, saving 4+ hours a week.",
+    ],
+  },
+  {
+    role: "Full Stack Developer, contract",
+    company: "BizVision",
+    period: "Mar 2024 to June 2025",
+    points: [
+      "Built a FinTech interface in React, Next.js and TypeScript for 2,000+ daily users, with 25% faster page loads.",
+      "Built Node.js, Express and MongoDB services handling 10,000+ requests a day, with Redis caching and rate limiting.",
+      "Automated CI/CD on AWS CodePipeline, cutting deployment time by 60%.",
+      "Deployed a RAG support chatbot with Gemini and AWS Lambda that deflected 10%+ of support tickets.",
     ],
   },
   {
     role: "Full Stack Developer",
-    company: "BizVision",
-    location: "Sydney, NSW",
-    period: "Sep 2023 — 2025",
-    points: [
-      "Built responsive real estate UIs with TypeScript, React, Next.js, Redux, and Tailwind CSS.",
-      "Optimized Node.js/Express REST APIs handling thousands of daily requests with pagination, caching, and rate limiting, secured with JWT and OAuth.",
-      "Created an AI-powered customer service agent with LangChain, AWS, vector DB, and Gemini LLMs.",
-      "Deployed apps on AWS (S3, Lambda, Elastic Beanstalk, CodePipeline, IAM) with CI/CD.",
-    ],
-  },
-  {
-    role: "Full Stack Developer Intern",
     company: "Rebb Teach",
-    location: "Sydney, NSW",
-    period: "Mar 2023 — Aug 2023",
+    period: "Mar 2024 to Aug 2024",
     points: [
-      "Delivered EdTech features using PHP, Laravel, React, and MySQL to enhance platform usability.",
-      "Participated in the full SDLC from planning through testing and deployment.",
-      "Integrated Google Analytics for data-driven marketing and campaign analysis.",
+      "Shipped 5+ EdTech features in PHP, Laravel, React and MySQL, and took part in code reviews.",
+      "Integrated Google Analytics for marketing and campaign analysis.",
     ],
   },
 ];
 
 export const skills = [
+  { group: "Languages", items: ["TypeScript", "JavaScript", "C#"] },
   {
-    group: "Languages",
-    items: ["TypeScript", "JavaScript ES6+", "C#", "Python", "HTML", "CSS / SASS"],
+    group: "Frameworks",
+    items: ["React", "Next.js", "Angular", "Redux", "Node.js", "ASP.NET Core (.NET\u00a09)"],
   },
   {
-    group: "Frontend",
-    items: ["React", "Next.js", "Redux", "Tailwind CSS", "React Bootstrap"],
+    group: "APIs",
+    items: ["REST API design", "Partner integrations", "OAuth 2.0", "JWT"],
   },
   {
-    group: "Backend & AI",
-    items: ["Node.js", "Express", "RESTful APIs", "LangChain", "RAG", "AI Agents", "API Gateway"],
+    group: "AI",
+    items: ["RAG", "Agentic workflows", "MCP", "LangChain", "Microsoft Agent Framework", "Azure Foundry", "Gemini", "Claude Code", "Codex", "GitHub Copilot"],
   },
   {
-    group: "Databases",
-    items: ["MongoDB", "MySQL", "Redis", "Firebase", "Vector DBs"],
+    group: "Azure",
+    items: ["App Service", "AKS", "Key Vault", "Monitor", "Virtual networks", "Azure DevOps"],
   },
   {
-    group: "Cloud & DevOps",
-    items: ["AWS (S3, Lambda, IAM)", "Azure", "Docker", "CodePipeline", "GitHub Actions", "Vercel"],
+    group: "AWS",
+    items: ["Lambda", "API Gateway", "S3", "CodePipeline", "EC2", "EKS", "ECR", "VPC"],
   },
-  {
-    group: "Testing & Tools",
-    items: ["Jest", "React Testing Library", "Git", "Webpack", "Cursor AI"],
-  },
-  {
-    group: "AI Tools & IDEs",
-    items: ["Claude Code", "Copilot", "Codex", "Cursor AI"],
-  },
+  { group: "Delivery", items: ["GitHub Actions", "Terraform", "Docker", "Kubernetes"] },
+  { group: "Data", items: ["PostgreSQL", "SQL Server", "MongoDB", "Redis", "Vector databases"] },
+  { group: "Testing", items: ["Jest", "React Testing Library", "NUnit"] },
 ];
+
+export const education = {
+  degree: "Bachelor of Information Technology (Software Development)",
+  school: "Federation University Australia, Sydney",
+  certifications: ["Microsoft Certified: Azure AI Fundamentals (AI-900), 2024"],
+};
+
+export const mortgageIQ = {
+  live: "https://agentic-agent-mortgage-iq.vercel.app",
+  code: "https://github.com/abishkar123/agentic-agent-MortgageIQ",
+  decisions: [
+    {
+      title: "The compliance check can't be skipped",
+      body: "Code sends every lending answer to a separate review step. The orchestrator doesn't get a say.",
+    },
+    {
+      title: "One failing agent stays contained",
+      body: "Each specialist sits behind a circuit breaker that opens after three failures and retries 30 seconds later.",
+    },
+    {
+      title: "It still works without the main model",
+      body: "If the orchestrator is down, a rule-based workflow classifies the enquiry and carries on.",
+    },
+    {
+      title: "Routing is tested",
+      body: "An eval harness asks known questions and checks that each one reaches the right agent and tool.",
+    },
+  ],
+  stack: "TypeScript, Mastra, Next.js, GPT-4o for routing, Llama 3 on Groq for the specialists",
+};
 
 export const projects = [
   {
-    title: "MortgageIQ Agent Swarm",
-    description:
-      "Multi-agent AI system using Mastra framework with supervisor pattern, role-based agents, compliance gating, and human-in-the-loop workflows. Demonstrates advanced architectural patterns for agentic AI systems with evaluation harnesses and CI gates.",
-    image: "/assets/project-1.png",
-    tags: ["TypeScript", "AI Agents", "Mastra", "Claude 3.5 Sonnet", "Llama 3.1", "Compliance"],
-    links: [
-      { label: "GitHub", href: "https://github.com/abishkar123/agentic-agent-MortgageIQ" },
-    ],
-  },
-  {
     title: "AI Video Compliance",
     description:
-      "End-to-end AI system for video compliance detection and analysis. Full-stack implementation with TypeScript frontend/backend and Python processing pipeline for automated compliance checking.",
-    image: "/assets/project-2.png",
-    tags: ["TypeScript", "Python", "AI", "Claude API", "Video Processing"],
+      "Paste a YouTube link and get a list of possible advertising-rule breaches. It reads the transcript and on-screen text, finds the relevant rules in a document index, and asks GPT-4o to audit the video against them.",
+    stops: ["YouTube link", "Transcript and text", "Matching rules", "GPT-4o audit", "Report"],
+    stack: "TypeScript, Express, Azure OpenAI, Azure Video Indexer, Azure AI Search",
     links: [
-      { label: "Frontend", href: "https://github.com/abishkar123/AI-Video-compliance-frontend" },
-      { label: "Backend", href: "https://github.com/abishkar123/AI-Video-compliance-backend" },
-      { label: "Core", href: "https://github.com/abishkar123/AI-Video-compliance" },
+      { label: "Live app", href: "https://ai-video-compliance-frontend.vercel.app" },
+      { label: "Frontend code", href: "https://github.com/abishkar123/AI-Video-compliance-frontend" },
+      { label: "Backend code", href: "https://github.com/abishkar123/AI-Video-compliance-backend" },
+      { label: "Python version", href: "https://github.com/abishkar123/AI-Video-compliance" },
     ],
   },
   {
-    title: "Productivity Coach Agent",
+    title: "Resume Optimization",
     description:
-      "An AI-powered productivity coaching agent that helps users optimize their workflows and achieve goals. Built with modern AI agent patterns for intelligent task management and personalized recommendations.",
-    image: "/assets/project-3.png",
-    tags: ["TypeScript", "AI Agents", "Claude API", "LLM"],
+      "Upload a resume, name the role you want, and get a rewritten version that suits applicant tracking systems.",
+    stops: ["Resume upload", "Text extraction", "Gemini rewrite", "New resume"],
+    stack: "React, TypeScript, Node.js, LangChain, Gemini, AWS S3, Firebase",
     links: [
-      { label: "GitHub", href: "https://github.com/abishkar123/Productivity-coach-agent-" },
+      { label: "Live app", href: "https://resume-optimizaton-client.vercel.app" },
+      { label: "Frontend code", href: "https://github.com/abishkar123/resume-optimizaton-client" },
+      { label: "API code", href: "https://github.com/abishkar123/Resume-optimization-api" },
     ],
   },
   {
-    title: "Resume Optimization AI",
-    description:
-      "AI-powered application that optimizes resumes using custom prompts and real data references. Built with React, Node.js, LangChain, OpenAI models, and AWS S3.",
-    image: "/assets/project-1.png",
-    tags: ["React", "Node.js", "LangChain", "GPT-4", "AWS"],
+    title: "Image to Text",
+    description: "Upload an image, ask a question about it, and get the answer as text.",
+    stops: ["Image and question", "Gemini", "Text"],
+    stack: "JavaScript, Express, Gemini",
     links: [
-      { label: "Frontend", href: "https://github.com/abishkar123/resume-optimizaton-client" },
-      { label: "API", href: "https://github.com/abishkar123/Resume-optimization-api" },
+      { label: "Live app", href: "https://image-text-ai.vercel.app" },
+      { label: "Frontend code", href: "https://github.com/abishkar123/-Image-Text-AI" },
+      { label: "API code", href: "https://github.com/abishkar123/image-to-text.ai-api" },
     ],
-  },
-  {
-    title: "AI Image-to-Text Agent",
-    description:
-      "An AI agent that extracts and converts text from images using LLMs, LangChain, and AWS — exposed as a clean API with a simple frontend.",
-    image: "/assets/project-2.png",
-    tags: ["JavaScript", "LangChain", "GPT-4 Vision", "AWS", "AI"],
-    links: [
-      { label: "API", href: "https://github.com/abishkar123/image-to-text.ai-api" },
-      { label: "Frontend", href: "https://github.com/abishkar123/-Image-Text-AI" },
-    ],
-  },
-  {
-    title: "DSA Solutions",
-    description:
-      "A growing collection of data structures and algorithms solutions in JavaScript — a practice ground for problem solving and interview prep.",
-    image: "/assets/project-3.png",
-    tags: ["JavaScript", "Algorithms", "Data Structures"],
-    links: [{ label: "GitHub", href: "https://github.com/abishkar123/DSA-solutions" }],
   },
 ];
+
+export const dsaRepo = "https://github.com/abishkar123/DSA-solutions";
