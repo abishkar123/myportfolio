@@ -1,4 +1,5 @@
 import RouteMap from "./RouteMap";
+import { Cockatoo, WhaleTail, Wombat } from "./Animals";
 import { LighthousePoster, PaperBoatPoster, TextSunsetPoster } from "./Posters";
 import { Bridge, OperaHouse, Skyline, Train } from "./Scenery";
 import { dsaRepo, education, mortgageIQ, projects, site, skills } from "@/lib/data";
@@ -20,7 +21,7 @@ export function Hero() {
       <svg
         viewBox="0 0 1600 900"
         role="img"
-        aria-label="Illustration of Sydney Harbour at dawn. Abishkar's portrait is inside the rising sun, and a train crosses the Harbour Bridge."
+        aria-label="Illustration of Sydney Harbour at dawn. Abishkar's portrait is inside the rising sun, a train crosses the Harbour Bridge with a cockatoo on its pylon, and a whale dives nearby."
         className="absolute bottom-0 right-0 w-[max(100%,62rem)] max-w-none overflow-visible"
       >
         <circle cx="1240" cy="400" r="640" fill="#f9b1b4" />
@@ -47,6 +48,13 @@ export function Hero() {
         <rect x="-600" y="770" width="2800" height="400" fill="#0b6c8a" />
         <g transform="translate(1010 782) scale(1.1)">
           <OperaHouse sail="#fffaf0" shade="#f79fb4" base="#1d1548" />
+        </g>
+        <g transform="translate(925 486)">
+          <Cockatoo />
+        </g>
+        <g transform="translate(1476 772) scale(.8)">
+          <WhaleTail fill="#4a3a9c" />
+          <path d="M10,122 H110" stroke="#3d9ab3" strokeWidth="10" strokeLinecap="round" />
         </g>
         <g fill="#ffc23d">
           <rect x="1120" y="812" width="250" height="9" rx="4.5" />
@@ -84,11 +92,22 @@ export function MortgageIQ() {
         <path d="M0,136 Q300,98 640,128 T1200,122 T1600,126 V151 H0 Z" fill="#f9cf86" />
       </svg>
       <div className={`${wrap} pt-12`}>
-        <h2 className={heading}>Under the harbour, MortgageIQ</h2>
-        <p className="mt-5 max-w-[60ch] text-lg sm:text-xl">
-          A multi-agent system I built to answer home loan questions. Pick one and follow it
-          through the tunnels.
-        </p>
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 className={heading}>Under the harbour, MortgageIQ</h2>
+            <p className="mt-5 max-w-[60ch] text-lg sm:text-xl">
+              A multi-agent system I built to answer home loan questions. Pick one and follow it
+              through the tunnels.
+            </p>
+          </div>
+          <svg viewBox="0 0 260 170" className="w-52 shrink-0 md:w-64" aria-hidden="true">
+            <path d="M0,170 V120 C0,40 56,0 130,0 C204,0 260,40 260,120 V170 Z" fill="#c4692f" />
+            <path d="M20,170 V124 C20,58 70,20 130,20 C190,20 240,58 240,124 V170 Z" fill="#1d1548" />
+            <g transform="translate(46 50)">
+              <Wombat />
+            </g>
+          </svg>
+        </div>
         <div className="mt-12">
           <RouteMap />
         </div>

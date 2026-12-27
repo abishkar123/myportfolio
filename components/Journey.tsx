@@ -2,9 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { experience } from "@/lib/data";
-import { Bridge, OperaHouse, Skyline, Train } from "./Scenery";
+import { Ibis, Kangaroo, Koala, Penguin } from "./Animals";
+import { OperaHouse, Skyline, ThreeSisters, Train, TwelveApostles, Uluru } from "./Scenery";
 
 const stops = [...experience].reverse();
+
+// The jobs were all in Sydney; these are the views from the train.
+const views = [
+  { place: "Twelve Apostles", box: "0 0 200 120", animal: <><Penguin /><Penguin x={84} /></> },
+  { place: "Uluru", box: "-14 -10 124 130", animal: <Kangaroo /> },
+  { place: "Blue Mountains", box: "-2 -62 158 182", animal: <Koala /> },
+  { place: "Sydney", box: "-6 0 132 122", animal: <Ibis /> },
+];
 
 type Rgb = [number, number, number];
 type Light = { sky: Rgb; "train-window": Rgb; band: Rgb; hills: Rgb; city: Rgb; water: Rgb; sail: Rgb };
@@ -12,11 +21,11 @@ type Light = { sky: Rgb; "train-window": Rgb; band: Rgb; hills: Rgb; city: Rgb; 
 // Evenly spaced through the ride. The in-between steps (afternoon pink, dusk
 // violet) stop blue fading to orange through grey.
 const lights: Light[] = [
-  { sky: [157, 220, 224], "train-window": [29, 21, 72], band: [201, 238, 230], hills: [94, 168, 150], city: [58, 128, 146], water: [11, 108, 138], sail: [255, 250, 240] },
-  { sky: [120, 204, 226], "train-window": [29, 21, 72], band: [168, 226, 234], hills: [72, 160, 134], city: [46, 112, 148], water: [10, 100, 140], sail: [255, 253, 248] },
-  { sky: [86, 186, 226], "train-window": [29, 21, 72], band: [140, 212, 236], hills: [52, 150, 120], city: [36, 98, 148], water: [8, 92, 140], sail: [255, 255, 255] },
-  { sky: [247, 159, 180], "train-window": [29, 21, 72], band: [253, 205, 168], hills: [150, 96, 164], city: [90, 72, 160], water: [44, 84, 150], sail: [255, 246, 232] },
-  { sky: [255, 158, 84], "train-window": [29, 21, 72], band: [255, 194, 61], hills: [196, 78, 96], city: [118, 50, 120], water: [92, 48, 130], sail: [255, 226, 176] },
+  { sky: [157, 220, 224], "train-window": [29, 21, 72], band: [214, 242, 232], hills: [94, 176, 160], city: [232, 164, 92], water: [11, 108, 138], sail: [255, 250, 240] },
+  { sky: [120, 204, 226], "train-window": [29, 21, 72], band: [190, 232, 232], hills: [214, 190, 130], city: [226, 122, 66], water: [222, 170, 104], sail: [255, 253, 248] },
+  { sky: [86, 186, 226], "train-window": [29, 21, 72], band: [176, 224, 238], hills: [244, 180, 104], city: [204, 70, 42], water: [232, 122, 62], sail: [255, 255, 255] },
+  { sky: [247, 159, 180], "train-window": [29, 21, 72], band: [253, 205, 168], hills: [192, 120, 170], city: [170, 60, 84], water: [120, 70, 130], sail: [255, 246, 232] },
+  { sky: [255, 158, 84], "train-window": [29, 21, 72], band: [255, 206, 96], hills: [226, 104, 104], city: [146, 50, 104], water: [70, 38, 110], sail: [255, 226, 176] },
   { sky: [150, 60, 130], "train-window": [255, 194, 61], band: [226, 92, 112], hills: [104, 44, 116], city: [58, 28, 88], water: [48, 30, 96], sail: [230, 190, 214] },
   { sky: [29, 21, 72], "train-window": [255, 194, 61], band: [50, 36, 110], hills: [42, 30, 94], city: [13, 9, 40], water: [20, 14, 56], sail: [178, 160, 226] },
 ];
@@ -108,7 +117,7 @@ export default function Journey() {
             style={{ top: "calc(12svh + var(--p) * 85svh)" }}
           />
           <div
-            className="absolute left-[80vw] aspect-square w-[13svh] rounded-full bg-sail"
+            className="absolute left-[80vw] aspect-square w-[13svh] rounded-full bg-[#cfc3f0]"
             style={{ top: "calc(70svh - var(--night) * 58svh)", opacity: "var(--night)" }}
           />
 
@@ -119,19 +128,21 @@ export default function Journey() {
             />
           </svg>
 
-          <svg viewBox="0 0 4200 900" className="absolute left-0 top-0 h-full max-w-none" style={pan(4200)}>
-            <g transform="translate(180 640)">
-              <Skyline fill="var(--city)" lights="var(--night)" />
+          <svg viewBox="0 0 5600 900" className="absolute left-0 top-0 h-full max-w-none" style={pan(5600)}>
+            <g transform="translate(20 645)">
+              <TwelveApostles fill="var(--city)" shade="var(--color-ink)" />
             </g>
-            <g transform="translate(1360 600)">
-              <rect x="-160" y="-6" width="1280" height="16" fill="var(--city)" />
-              <Bridge fill="var(--city)" pylon="var(--city)" />
+            <g transform="translate(1690 645)">
+              <Uluru fill="var(--city)" shade="var(--water)" />
             </g>
-            <g transform="translate(2440 645) scale(1.15)">
-              <OperaHouse sail="var(--sail)" shade="var(--band)" base="var(--city)" />
+            <g transform="translate(3060 645)">
+              <ThreeSisters fill="var(--city)" shade="var(--water)" />
             </g>
-            <g transform="translate(3060 645) scale(1.06)">
+            <g transform="translate(4520 645)">
               <Skyline fill="var(--city)" tower="var(--city)" lights="var(--night)" />
+            </g>
+            <g transform="translate(5130 645)">
+              <OperaHouse sail="var(--sail)" shade="var(--band)" base="var(--water)" />
             </g>
           </svg>
           <div className="absolute inset-x-0 bottom-0 top-[71%]" style={{ background: "var(--water)" }} />
@@ -164,8 +175,14 @@ export default function Journey() {
             >
               <div className="h-3 bg-sun" />
               <p className="mx-auto mt-4 w-fit bg-sail px-4 pb-1 pt-2 text-center font-extrabold">
-                {job.company}
+                {views[i].place}
               </p>
+              <svg
+                viewBox={views[i].box}
+                className="absolute bottom-full left-[calc(100%+3rem)] hidden h-[19svh] overflow-visible xl:block"
+              >
+                {views[i].animal}
+              </svg>
             </div>
           ))}
           <Train className="absolute left-[var(--train-x)] top-[83%] w-[min(84vw,42rem)] -translate-x-1/2 -translate-y-full" />
@@ -185,9 +202,16 @@ export default function Journey() {
                 data-active={i === active}
                 className="ride-card absolute inset-x-0 top-0 max-w-2xl bg-sail p-5 sm:p-7"
               >
+                <svg
+                  viewBox={views[i].box}
+                  aria-hidden="true"
+                  className="absolute bottom-full right-5 h-20 xl:hidden"
+                >
+                  {views[i].animal}
+                </svg>
                 <h3 className="sign-type text-2xl sm:text-3xl">{job.company}</h3>
                 <p className="mt-1 font-bold sm:text-lg">{job.role}</p>
-                <p className="text-ink-muted">{job.period}</p>
+                <p className="text-ink-muted">{job.period}, in Sydney</p>
                 <ul className="mt-3 space-y-2 leading-snug">
                   {job.points.map((point, n) => (
                     <li key={point} className={n > 2 ? "hidden md:list-item" : undefined}>
