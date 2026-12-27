@@ -1,42 +1,66 @@
 @import "tailwindcss";
 
-/* Colour belongs to the route lines. Everything else is ink on platform grey,
-   with signal yellow kept for the moving enquiry, focus and the contact band. */
+/* A flat-colour travel poster of Sydney. The page runs from dawn to night. */
 @theme {
-  --color-ground: #e6edf1;
-  --color-paper: #ffffff;
-  --color-ink: #16204a;
-  --color-ink-muted: #47517a;
-  --color-rule: #b9c5d3;
-  --color-signal: #ffc72c;
-  --color-line-blue: #0a6ed1;
-  --color-line-green: #0f8a4b;
-  --color-line-magenta: #c4247c;
-  --color-line-teal: #0092a3;
-  --color-line-violet: #7446c4;
-  --color-line-orange: #f0641e;
+  --color-ink: #1d1548;
+  --color-ink-muted: #443a72;
+  --color-sail: #fffaf0;
+  --color-dawn: #f79fb4;
+  --color-sun: #ffc23d;
+  --color-sandstone: #f9cf86;
+  --color-harbour: #0b6c8a;
+  --color-jacaranda: #7650c9;
+  --color-waratah: #dc2b45;
+
+  --color-ground: var(--color-sandstone);
+  --color-paper: var(--color-sail);
+  --color-signal: var(--color-sun);
+  --color-rule: #c99a4f;
+
+  --color-line-blue: #0a5fc4;
+  --color-line-green: #0a7a48;
+  --color-line-magenta: #b81f7d;
+  --color-line-teal: #00808f;
+  --color-line-violet: #6b3fc0;
+  --color-line-orange: #dc2b45;
   --font-sans: var(--font-overpass), system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background-color: var(--color-ground);
+  background-color: var(--color-ink);
   color: var(--color-ink);
 }
 
 ::selection {
-  background: var(--color-signal);
+  background: var(--color-sun);
   color: var(--color-ink);
 }
 
 :focus-visible {
   outline: 3px solid var(--color-ink);
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px var(--color-signal);
+  box-shadow: 0 0 0 3px var(--color-sail), 0 0 0 9px var(--color-sail);
+}
+
+.poster-type {
+  font-family: var(--font-anybody), var(--font-overpass), sans-serif;
+  font-weight: 900;
+  font-stretch: 72%;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.sign-type {
+  font-family: var(--font-anybody), var(--font-overpass), sans-serif;
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1.05;
 }
 
 .text-link {
@@ -50,73 +74,108 @@ body {
   text-decoration-thickness: 4px;
 }
 
-/* A row of stops on a coloured line: vertical on phones, horizontal above. */
-.stops li {
-  position: relative;
-  padding: 0 0 1.25rem 2rem;
+/* Hero: the train pulls onto the bridge once, on load. */
+.hero-train {
+  animation: arrive 3.2s cubic-bezier(0.15, 0.6, 0.2, 1) both;
 }
 
-.stops li::before {
+@keyframes arrive {
+  from {
+    transform: translateX(-900px);
+  }
+}
+
+/* Steps in a project, as stops on a line. */
+.stops li {
+  position: relative;
+  padding: 0 0 0.9rem 2rem;
+}
+
+.stops li:not(:last-child)::before {
   content: "";
   position: absolute;
-  left: 7px;
+  left: 6px;
   top: 0.6rem;
   bottom: -0.6rem;
   width: 6px;
-  background: var(--line);
-}
-
-.stops li:last-child {
-  padding-bottom: 0;
-}
-
-.stops li:last-child::before {
-  display: none;
+  background: var(--color-sun);
 }
 
 .stops li::after {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.1rem;
-  width: 20px;
-  height: 20px;
-  border: 4px solid var(--color-ink);
+  top: 0.15rem;
+  width: 18px;
+  height: 18px;
+  border: 4px solid var(--color-sun);
   border-radius: 50%;
-  background: var(--color-paper);
+  background: var(--color-jacaranda);
 }
 
-@media (min-width: 768px) {
-  .stops {
-    display: flex;
+/* The ride: scroll position drives these variables from Journey.tsx. */
+.ride {
+  --stop-gap: 150vw;
+  --train-x: 50vw;
+}
+
+.ride-card {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+
+.ride-card[data-active="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Short phones: keep the train visible below the card. */
+@media (max-width: 767px) and (min-height: 620px) and (max-height: 779px) {
+  .ride-card li:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+/* Too short to pin a scene, or motion is unwelcome: a plain list instead. */
+@media (prefers-reduced-motion: reduce), (max-height: 619px) {
+  .ride {
+    height: auto !important;
+    background: var(--color-harbour);
   }
 
-  .stops li {
-    flex: 1;
-    padding: 2.1rem 1rem 0 0;
+  .ride-stage {
+    position: static !important;
+    height: auto !important;
+    padding: 6rem 0 5rem;
   }
 
-  .stops li:last-child {
-    flex: 0 1 auto;
-    padding-right: 0;
+  .ride-scene {
+    display: none;
   }
 
-  .stops li::before {
-    left: 10px;
-    right: -10px;
-    top: 7px;
-    bottom: auto;
-    width: auto;
-    height: 6px;
+  .ride-cards {
+    position: static !important;
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
   }
 
-  .stops li::after {
-    top: 0;
+  .ride-card {
+    position: static !important;
+    opacity: 1;
+    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-train {
+    animation: none;
   }
 }

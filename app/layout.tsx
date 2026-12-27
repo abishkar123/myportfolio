@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Overpass } from "next/font/google";
+import { Anybody, Overpass } from "next/font/google";
 import "./globals.css";
 
-// Overpass descends from Highway Gothic, the road-sign alphabet.
 const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass" });
+// The width axis lets headlines go from poster-condensed to sign-wide.
+const anybody = Anybody({ subsets: ["latin"], variable: "--font-anybody", axes: ["wdth"] });
 
 export const metadata: Metadata = {
   title: "Abishkar Rai, Software Engineer in Sydney",
@@ -15,7 +16,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={overpass.variable}>
+    <html lang="en" className={`${overpass.variable} ${anybody.variable}`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );

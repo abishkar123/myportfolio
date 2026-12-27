@@ -60,7 +60,7 @@ export const skills = [
   { group: "Languages", items: ["TypeScript", "JavaScript", "C#"] },
   {
     group: "Frameworks",
-    items: ["React", "Next.js", "Angular", "Redux", "Node.js", "ASP.NET Core (.NET 9)"],
+    items: ["React", "Next.js", "Angular", "Redux", "Node.js", "ASP.NET Core (.NET\u00a09)"],
   },
   {
     group: "APIs",
@@ -119,7 +119,6 @@ export const projects = [
     description:
       "Paste a YouTube link and get a list of possible advertising-rule breaches. It reads the transcript and on-screen text, finds the relevant rules in a document index, and asks GPT-4o to audit the video against them.",
     stops: ["YouTube link", "Transcript and text", "Matching rules", "GPT-4o audit", "Report"],
-    color: "var(--color-line-magenta)",
     stack: "TypeScript, Express, Azure OpenAI, Azure Video Indexer, Azure AI Search",
     links: [
       { label: "Live app", href: "https://ai-video-compliance-frontend.vercel.app" },
@@ -133,7 +132,6 @@ export const projects = [
     description:
       "Upload a resume, name the role you want, and get a rewritten version that suits applicant tracking systems.",
     stops: ["Resume upload", "Text extraction", "Gemini rewrite", "New resume"],
-    color: "var(--color-line-green)",
     stack: "React, TypeScript, Node.js, LangChain, Gemini, AWS S3, Firebase",
     links: [
       { label: "Live app", href: "https://resume-optimizaton-client.vercel.app" },
@@ -145,7 +143,6 @@ export const projects = [
     title: "Image to Text",
     description: "Upload an image, ask a question about it, and get the answer as text.",
     stops: ["Image and question", "Gemini", "Text"],
-    color: "var(--color-line-blue)",
     stack: "JavaScript, Express, Gemini",
     links: [
       { label: "Live app", href: "https://image-text-ai.vercel.app" },

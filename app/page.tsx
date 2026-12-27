@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
-import { Hero, Decisions, Projects, Experience, About, Contact } from "@/components/Sections";
+import Journey from "@/components/Journey";
+import { About, Contact, Hero, MortgageIQ, Projects } from "@/components/Sections";
 
 export default function Home() {
   return (
@@ -13,9 +14,9 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <Decisions />
+        <MortgageIQ />
         <Projects />
-        <Experience />
+        <Journey />
         <About />
       </main>
       <Contact />

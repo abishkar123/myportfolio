@@ -272,7 +272,7 @@ function RepaymentAnswer() {
   const { monthly, interest } = monthlyRepayment(loan, rate);
   return (
     <>
-      <p className="text-3xl font-extrabold tabular-nums sm:text-4xl">{dollars(monthly)} a month</p>
+      <p className="poster-type text-4xl sm:text-5xl">{dollars(monthly)} a month</p>
       <p className="mt-2">Over 30 years you would pay {dollars(interest)} in interest.</p>
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <Slider name="Loan" value={loan} display={dollars(loan)} min={200000} max={1500000} step={10000} onChange={setLoan} />
@@ -288,7 +288,7 @@ function EligibilityAnswer() {
   const { eligible, checks } = checkEligibility(income, deposit, PROPERTY_VALUE);
   return (
     <>
-      <p className="text-3xl font-extrabold sm:text-4xl">
+      <p className="poster-type text-4xl sm:text-5xl">
         {eligible ? "Likely eligible" : "May not qualify"}
       </p>
       <ul className="mt-2">
@@ -313,7 +313,7 @@ function EligibilityAnswer() {
 function TextAnswer({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <>
-      <p className="text-3xl font-extrabold sm:text-4xl">{title}</p>
+      <p className="poster-type text-4xl sm:text-5xl">{title}</p>
       <p className="mt-3 max-w-prose text-lg">{children}</p>
     </>
   );
@@ -383,7 +383,7 @@ export default function RouteMap() {
     <div>
       <div className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[4fr_9fr]">
         <div>
-          <h2 className="text-xl font-extrabold">Send an enquiry</h2>
+          <h2 className="sign-type text-xl">Send an enquiry</h2>
           <ul className="mt-3 border-t-2 border-ink">
             {enquiries.map((e, i) => (
               <li key={e.line} className="border-b border-rule">
@@ -392,7 +392,7 @@ export default function RouteMap() {
                   aria-pressed={i === index}
                   onClick={() => send(i)}
                   className={`flex w-full items-center gap-3 px-2 py-2.5 text-left leading-snug ${
-                    i === index ? "bg-paper font-bold" : "hover:bg-paper/60"
+                    i === index ? "bg-paper font-bold" : "hover:bg-paper/50"
                   }`}
                 >
                   <span
@@ -420,7 +420,7 @@ export default function RouteMap() {
         <p className="text-white/80">{enquiry.route}</p>
         <div className="mt-4 max-w-4xl" aria-live="polite">
           {travelling ? (
-            <p className="text-3xl font-extrabold sm:text-4xl">On its way</p>
+            <p className="poster-type text-4xl sm:text-5xl">On its way</p>
           ) : (
             <Answer line={enquiry.line} />
           )}

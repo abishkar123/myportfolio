@@ -15,10 +15,10 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-ink text-white">
-      <nav aria-label="Main" className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <a href="#main" className="text-xl font-extrabold">
+    <header className="fixed inset-x-3 top-3 z-40 mx-auto max-w-5xl rounded-[2rem] bg-sail sm:inset-x-6">
+      <nav aria-label="Main" className="px-6">
+        <div className="flex h-14 items-center justify-between">
+          <a href="#main" className="sign-type text-lg">
             Abishkar Rai
           </a>
           <ul className="hidden gap-8 md:flex">
@@ -26,7 +26,7 @@ export default function Nav() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="font-semibold decoration-signal decoration-4 underline-offset-8 hover:underline"
+                  className="font-semibold decoration-waratah decoration-4 underline-offset-8 hover:underline"
                 >
                   {link.label}
                 </a>

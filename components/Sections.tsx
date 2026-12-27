@@ -1,18 +1,10 @@
-import type { CSSProperties } from "react";
-import Image from "next/image";
 import RouteMap from "./RouteMap";
-import {
-  dsaRepo,
-  education,
-  experience,
-  mortgageIQ,
-  projects,
-  site,
-  skills,
-} from "@/lib/data";
+import { LighthousePoster, PaperBoatPoster, TextSunsetPoster } from "./Posters";
+import { Bridge, OperaHouse, Skyline, Train } from "./Scenery";
+import { dsaRepo, education, mortgageIQ, projects, site, skills } from "@/lib/data";
 
-const wrap = "mx-auto max-w-7xl px-5 sm:px-8";
-const heading = "text-4xl font-extrabold tracking-tight sm:text-5xl";
+const wrap = "relative mx-auto max-w-7xl px-5 sm:px-8";
+const heading = "poster-type text-5xl sm:text-7xl";
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -24,51 +16,96 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 
 export function Hero() {
   return (
-    <section className={`${wrap} pb-20 pt-10`}>
-      <div className="flex flex-col-reverse gap-8 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 className="max-w-[18ch] text-[2.6rem] font-black leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
-            Abishkar Rai builds AI agents that know when to ask a human.
-          </h1>
-          <p className="mt-6 max-w-[58ch] text-lg text-ink-muted sm:text-xl">
-            I&apos;m a software and DevOps engineer at Mortgage House in Sydney. This is a map of MortgageIQ, a
-            multi-agent system I built to answer home loan questions.
-          </p>
-        </div>
-        <Image
-          src="/assets/portrait.png"
-          alt="Abishkar Rai, smiling, in a black shirt"
-          width={594}
-          height={594}
-          priority
-          className="h-32 w-32 shrink-0 rounded-full sm:h-44 sm:w-44 lg:h-56 lg:w-56"
+    <section className="relative flex min-h-svh flex-col overflow-hidden bg-dawn pb-[30rem] md:min-h-[max(100svh,calc(44vw+15rem))] md:pb-72">
+      <svg
+        viewBox="0 0 1600 900"
+        role="img"
+        aria-label="Illustration of Sydney Harbour at dawn. Abishkar's portrait is inside the rising sun, and a train crosses the Harbour Bridge."
+        className="absolute bottom-0 right-0 w-[max(100%,62rem)] max-w-none overflow-visible"
+      >
+        <circle cx="1240" cy="400" r="640" fill="#f9b1b4" />
+        <circle cx="1240" cy="400" r="460" fill="#fbc5ae" />
+        <circle cx="1240" cy="400" r="320" fill="#fdd9a0" />
+        <circle cx="1240" cy="400" r="222" fill="#ffc23d" />
+        <image
+          href="/assets/portrait.png"
+          x="1018"
+          y="178"
+          width="444"
+          height="444"
         />
+        <path d="M-400,660 Q-100,600 180,640 T620,620 T1040,650 T1420,600 T2000,640 V900 H-400 Z" fill="#b45a9a" />
+        <g transform="translate(70 700)">
+          <Bridge fill="#7650c9" pylon="#5b3aa8" />
+        </g>
+        <svg x="150" y="614" width="640" height="80" className="overflow-visible">
+          <g className="hero-train">
+            <Train width="640" height="80" />
+          </g>
+        </svg>
+        <rect x="-600" y="692" width="2800" height="18" fill="#1d1548" />
+        <rect x="-600" y="770" width="2800" height="400" fill="#0b6c8a" />
+        <g transform="translate(1010 782) scale(1.1)">
+          <OperaHouse sail="#fffaf0" shade="#f79fb4" base="#1d1548" />
+        </g>
+        <g fill="#ffc23d">
+          <rect x="1120" y="812" width="250" height="9" rx="4.5" />
+          <rect x="1170" y="838" width="180" height="9" rx="4.5" />
+          <rect x="1100" y="864" width="210" height="9" rx="4.5" />
+        </g>
+        <g fill="#3d9ab3">
+          <rect x="160" y="818" width="220" height="8" rx="4" />
+          <rect x="420" y="846" width="150" height="8" rx="4" />
+          <rect x="700" y="826" width="190" height="8" rx="4" />
+          <rect x="60" y="872" width="170" height="8" rx="4" />
+        </g>
+      </svg>
+
+      <div className="relative w-full px-5 pt-28 sm:px-8 md:pt-32 xl:px-[7.75vw]">
+        <h1 className="poster-type text-[clamp(2.9rem,5.9vw,9rem)] md:max-w-[56vw] md:portrait:max-w-none md:portrait:text-[10.5vw]">
+          Abishkar&nbsp;Rai builds AI agents that know when to ask a human.
+        </h1>
+        <p className="mt-5 max-w-[40ch] text-lg font-semibold md:text-xl">
+          I&apos;m a software and DevOps engineer at Mortgage House in Sydney.
+        </p>
       </div>
-      <div className="mt-10">
-        <RouteMap />
-      </div>
-      <p className="mt-6 max-w-[80ch] text-ink-muted">
-        This demo runs in your browser. The calculator and eligibility results use rules from the
-        MortgageIQ code, and the other answers are pre-written. It isn&apos;t financial advice.
-      </p>
-      <p className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
-        <ExternalLink href={mortgageIQ.live}>Open the live app</ExternalLink>
-        <ExternalLink href={mortgageIQ.code}>Read the code</ExternalLink>
-      </p>
     </section>
   );
 }
 
-export function Decisions() {
+export function MortgageIQ() {
   return (
-    <section className="bg-paper py-20">
-      <div className={wrap}>
-        <h2 className={heading}>How MortgageIQ stays reliable</h2>
-        <dl className="mt-10 grid gap-x-12 gap-y-9 md:grid-cols-2">
+    <section id="mortgageiq" className="relative bg-sandstone pb-24">
+      {/* Harbour floor: the water above meets the rock the tunnels run through. */}
+      <svg viewBox="0 0 1600 150" preserveAspectRatio="none" className="-mt-px block h-24 w-full sm:h-36" aria-hidden="true">
+        <rect width="1600" height="150" fill="#0b6c8a" />
+        <path d="M0,70 Q200,20 420,64 T860,60 T1240,76 T1600,44 V150 H0 Z" fill="#c4692f" />
+        <path d="M0,104 Q240,60 520,98 T1020,92 T1600,86 V150 H0 Z" fill="#e59a4c" />
+        <path d="M0,136 Q300,98 640,128 T1200,122 T1600,126 V151 H0 Z" fill="#f9cf86" />
+      </svg>
+      <div className={`${wrap} pt-12`}>
+        <h2 className={heading}>Under the harbour, MortgageIQ</h2>
+        <p className="mt-5 max-w-[60ch] text-lg sm:text-xl">
+          A multi-agent system I built to answer home loan questions. Pick one and follow it
+          through the tunnels.
+        </p>
+        <div className="mt-12">
+          <RouteMap />
+        </div>
+        <p className="mt-6 max-w-[80ch] text-ink-muted">
+          This demo runs in your browser. The calculator and eligibility results use rules from the
+          MortgageIQ code, and the other answers are pre-written. It isn&apos;t financial advice.
+        </p>
+        <p className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+          <ExternalLink href={mortgageIQ.live}>Open the live app</ExternalLink>
+          <ExternalLink href={mortgageIQ.code}>Read the code</ExternalLink>
+        </p>
+
+        <dl className="mt-20 grid gap-x-12 gap-y-10 md:grid-cols-2">
           {mortgageIQ.decisions.map((d) => (
             <div key={d.title}>
-              <dt className="text-xl font-extrabold">{d.title}</dt>
-              <dd className="mt-2 max-w-[56ch] text-lg text-ink-muted">{d.body}</dd>
+              <dt className="sign-type text-xl">{d.title}</dt>
+              <dd className="mt-2 max-w-[56ch] text-lg">{d.body}</dd>
             </div>
           ))}
         </dl>
@@ -78,79 +115,44 @@ export function Decisions() {
   );
 }
 
+const art = [LighthousePoster, PaperBoatPoster, TextSunsetPoster];
+
 export function Projects() {
   return (
-    <section id="projects" className={`${wrap} py-24`}>
-      <h2 className={heading}>More projects</h2>
-      <div className="mt-12 space-y-20">
-        {projects.map((p) => (
-          <article key={p.title}>
-            <div className="grid gap-x-12 gap-y-4 lg:grid-cols-[5fr_7fr]">
-              <h3 className="text-3xl font-extrabold tracking-tight">{p.title}</h3>
-              <p className="max-w-[62ch] text-lg">{p.description}</p>
-            </div>
-            <ol className="stops mt-8 font-bold" style={{ "--line": p.color } as CSSProperties}>
-              {p.stops.map((stop) => (
-                <li key={stop}>{stop}</li>
-              ))}
-            </ol>
-            <div className="mt-8 flex flex-col gap-x-12 gap-y-4 lg:flex-row lg:justify-between">
-              <p className="text-ink-muted">{p.stack}</p>
-              <p className="flex flex-wrap gap-x-6 gap-y-3">
-                {p.links.map((l) => (
-                  <ExternalLink key={l.href} href={l.href}>
-                    {l.label}
-                  </ExternalLink>
-                ))}
-              </p>
-            </div>
-          </article>
-        ))}
-      </div>
-      <p className="mt-20 text-lg">
-        I also keep my <ExternalLink href={dsaRepo}>algorithm solutions in JavaScript</ExternalLink>{" "}
-        on GitHub.
-      </p>
-    </section>
-  );
-}
-
-export function Experience() {
-  return (
-    <section id="experience" className="bg-paper py-24">
+    <section id="projects" className="bg-jacaranda py-24 text-white">
       <div className={wrap}>
-        <h2 className={heading}>Experience</h2>
-        <ol className="mt-12">
-          {experience.map((job, i) => (
-            <li
-              key={job.period}
-              className="relative pb-14 pl-12 last:pb-0 lg:grid lg:grid-cols-[4fr_7fr] lg:gap-12"
-            >
-              {i < experience.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  className="absolute -bottom-3 left-[10px] top-3 w-2 bg-line-orange"
-                />
-              )}
-              <span
-                aria-hidden="true"
-                className={`absolute left-0 top-1 h-7 w-7 rounded-full border-[5px] border-ink ${
-                  i === 0 ? "bg-signal" : "bg-paper"
-                }`}
-              />
-              <div>
-                <h3 className="text-2xl font-extrabold">{job.company}</h3>
-                <p className="mt-1 text-lg">{job.role}</p>
-                <p className="text-ink-muted">{job.period}</p>
-              </div>
-              <ul className="mt-4 max-w-[68ch] space-y-3 text-lg text-ink-muted lg:mt-0">
-                {job.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+        <h2 className={heading}>More projects</h2>
+        <div className="mt-14 grid gap-x-10 gap-y-20 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p, i) => {
+            const Art = art[i];
+            return (
+              <article key={p.title}>
+                <div className="bg-sail p-3 text-ink">
+                  <Art />
+                  <h3 className="poster-type px-1 pb-2 pt-5 text-[2.6rem]">{p.title}</h3>
+                </div>
+                <p className="mt-7 text-lg">{p.description}</p>
+                <ol className="stops mt-6 font-bold">
+                  {p.stops.map((stop) => (
+                    <li key={stop}>{stop}</li>
+                  ))}
+                </ol>
+                <p className="mt-6">{p.stack}</p>
+                <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+                  {p.links.map((l) => (
+                    <ExternalLink key={l.href} href={l.href}>
+                      {l.label}
+                    </ExternalLink>
+                  ))}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+        <p className="mt-20 text-lg">
+          I also keep my{" "}
+          <ExternalLink href={dsaRepo}>algorithm solutions in JavaScript</ExternalLink> on GitHub.
+        </p>
       </div>
     </section>
   );
@@ -158,41 +160,43 @@ export function Experience() {
 
 export function About() {
   return (
-    <section id="about" className={`${wrap} grid gap-16 py-24 lg:grid-cols-2`}>
-      <div>
-        <h2 className={heading}>About me</h2>
-        <div className="mt-8 max-w-[60ch] space-y-5 text-lg">
-          <p>
-            I work in FinTech lending, on the APIs, partner integrations and release pipelines
-            behind a loan platform, and on the AI agent its credit assessors use.
+    <section id="about" className="bg-ink py-24 text-sail">
+      <div className={`${wrap} grid gap-16 lg:grid-cols-2`}>
+        <div>
+          <h2 className={heading}>About me</h2>
+          <div className="mt-8 max-w-[60ch] space-y-5 text-lg sm:text-xl">
+            <p>
+              I work in FinTech lending, on the APIs, partner integrations and release pipelines
+              behind a loan platform, and on the AI agent its credit assessors use.
+            </p>
+            <p>
+              I care most about reliability, security and automation: shorter release cycles,
+              stronger authentication, and AI that takes manual work out of regulated systems.
+            </p>
+          </div>
+          <h3 className="sign-type mt-12 text-xl">Education and certifications</h3>
+          <p className="mt-3 text-lg">
+            {education.degree}
+            <br />
+            {education.school}
           </p>
-          <p>
-            I care most about reliability, security and automation: shorter release cycles, stronger
-            authentication, and AI that takes manual work out of regulated systems.
-          </p>
+          <ul className="mt-4 text-lg">
+            {education.certifications.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
         </div>
-        <h3 className="mt-10 text-xl font-extrabold">Education and certifications</h3>
-        <p className="mt-3 text-lg">
-          {education.degree}
-          <br />
-          <span className="text-ink-muted">{education.school}</span>
-        </p>
-        <ul className="mt-4 space-y-1 text-lg text-ink-muted">
-          {education.certifications.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h2 className={heading}>Skills</h2>
-        <dl className="mt-8 border-t-2 border-ink">
-          {skills.map((s) => (
-            <div key={s.group} className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[11rem_1fr]">
-              <dt className="font-extrabold">{s.group}</dt>
-              <dd className="text-ink-muted">{s.items.join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
+        <div>
+          <h2 className={heading}>Skills</h2>
+          <dl className="mt-8 border-t-4 border-sun">
+            {skills.map((s) => (
+              <div key={s.group} className="grid gap-1 border-b border-white/25 py-4 sm:grid-cols-[9rem_1fr]">
+                <dt className="font-extrabold text-sun">{s.group}</dt>
+                <dd>{s.items.join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );
@@ -200,17 +204,17 @@ export function About() {
 
 export function Contact() {
   return (
-    <footer id="contact" className="bg-signal py-20">
+    <footer id="contact" className="relative overflow-hidden bg-[#32246e] pb-72 pt-24 text-sail sm:pb-96">
       <div className={wrap}>
         <h2 className={heading}>Talk to me</h2>
-        <p className="mt-5 max-w-[56ch] text-lg">
+        <p className="mt-5 max-w-[56ch] text-lg sm:text-xl">
           I&apos;m open to new roles, collaborations and interesting projects. Email is the quickest
           way to reach me.
         </p>
-        <p className="mt-8">
+        <p className="mt-10">
           <a
             href={`mailto:${site.email}`}
-            className="text-link break-all text-2xl sm:text-4xl lg:text-5xl"
+            className="poster-type break-all text-[clamp(1.9rem,6.5vw,5.5rem)] text-sun underline decoration-4 underline-offset-8 hover:decoration-8"
           >
             {site.email}
           </a>
@@ -224,6 +228,23 @@ export function Contact() {
           <ExternalLink href={site.resume}>Resume (PDF)</ExternalLink>
         </p>
       </div>
+      <svg
+        viewBox="0 0 2160 460"
+        preserveAspectRatio="xMidYMax slice"
+        className="absolute inset-x-0 bottom-0 h-64 w-full sm:h-80"
+        aria-hidden="true"
+      >
+        <g transform="translate(0 390) scale(.68)">
+          <Skyline fill="#1d1548" lights="1" />
+        </g>
+        <g transform="translate(730 390) scale(.68)">
+          <Skyline fill="#1d1548" tower="#1d1548" lights="1" />
+        </g>
+        <g transform="translate(1460 390) scale(.68)">
+          <Skyline fill="#1d1548" lights="1" />
+        </g>
+        <rect y="388" width="2160" height="72" fill="#120c33" />
+      </svg>
     </footer>
   );
 }
