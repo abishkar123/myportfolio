@@ -8,7 +8,7 @@ const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass" });
 export const metadata: Metadata = {
   title: "Abishkar Rai, Software Engineer in Sydney",
   description:
-    "Abishkar Rai is a software engineer in Sydney who builds AI agents and full-stack web applications with TypeScript, React, Next.js, Node.js, AWS and Azure.",
+    "Abishkar Rai is a software engineer in Sydney who builds AI agents, APIs and release pipelines for FinTech lending with TypeScript, C#, Azure and AWS.",
 };
 
 export default function RootLayout({

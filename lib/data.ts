@@ -2,7 +2,7 @@ export const site = {
   name: "Abishkar Rai",
   role: "Software Engineer",
   location: "Sydney, NSW",
-  email: "raiabishkar0.5@gmail.com",
+  email: "raiabishkar@gmail.com",
   phone: "0416 881 277",
   phoneHref: "tel:+61416881277",
   github: "https://github.com/abishkar123",
@@ -12,80 +12,81 @@ export const site = {
 
 export const experience = [
   {
-    role: "Software Engineer",
+    role: "DevOps Engineer",
     company: "Mortgage House",
-    location: "Sydney, NSW",
-    period: "Now",
+    period: "Aug 2026 to now",
     points: [
-      "Building full-stack and cloud applications with TypeScript and C#.",
-      "Developing AI-assisted features and automating CI/CD pipelines with GitHub Actions.",
-      "Deploying and operating services on Azure and Vercel.",
+      "Moved 30+ pipelines from GitLab to GitHub Actions. Failed releases fell by 80% and manual deployment effort by 90%.",
+      "Removed stored cloud credentials from those pipelines by adding OIDC federation.",
+      "Added SBOM generation, Cosign signing and SonarCloud scanning to every build before release.",
+      "Defined matching development, staging and production environments on Azure with Terraform.",
+      "Set up Azure Monitor alerts and release holds that flag 90% of failures before users report them.",
+    ],
+  },
+  {
+    role: "Software Developer",
+    company: "Mortgage House",
+    period: "June 2025 to Aug 2026",
+    points: [
+      "Built and launched a RAG agent that gives credit assessors cited answers from 500+ policy and lender documents. It cut research time by 30%.",
+      "Launched 4+ FinTech partner integrations, building each REST API in C# and ASP.NET Core.",
+      "Migrated 15+ APIs to Microsoft Entra ID.",
+      "Automated credit assessment for home, personal and business loans, saving 4+ hours a week.",
+    ],
+  },
+  {
+    role: "Full Stack Developer, contract",
+    company: "BizVision",
+    period: "Mar 2024 to June 2025",
+    points: [
+      "Built a FinTech interface in React, Next.js and TypeScript for 2,000+ daily users, with 25% faster page loads.",
+      "Built Node.js, Express and MongoDB services handling 10,000+ requests a day, with Redis caching and rate limiting.",
+      "Automated CI/CD on AWS CodePipeline, cutting deployment time by 60%.",
+      "Deployed a RAG support chatbot with Gemini and AWS Lambda that deflected 10%+ of support tickets.",
     ],
   },
   {
     role: "Full Stack Developer",
-    company: "BizVision",
-    location: "Sydney, NSW",
-    period: "Sep 2023 to 2025",
-    points: [
-      "Built responsive real estate UIs with TypeScript, React, Next.js, Redux, and Tailwind CSS.",
-      "Optimized Node.js/Express REST APIs handling thousands of daily requests with pagination, caching, and rate limiting, secured with JWT and OAuth.",
-      "Created an AI-powered customer service agent with LangChain, AWS, vector DB, and Gemini LLMs.",
-      "Deployed apps on AWS (S3, Lambda, Elastic Beanstalk, CodePipeline, IAM) with CI/CD.",
-    ],
-  },
-  {
-    role: "Full Stack Developer Intern",
     company: "Rebb Teach",
-    location: "Sydney, NSW",
-    period: "Mar 2023 to Aug 2023",
+    period: "Mar 2024 to Aug 2024",
     points: [
-      "Delivered EdTech features using PHP, Laravel, React, and MySQL to enhance platform usability.",
-      "Participated in the full SDLC from planning through testing and deployment.",
-      "Integrated Google Analytics for data-driven marketing and campaign analysis.",
+      "Shipped 5+ EdTech features in PHP, Laravel, React and MySQL, and took part in code reviews.",
+      "Integrated Google Analytics for marketing and campaign analysis.",
     ],
   },
 ];
 
 export const skills = [
+  { group: "Languages", items: ["TypeScript", "JavaScript", "C#"] },
   {
-    group: "Languages",
-    items: ["TypeScript", "JavaScript", "C#", "Python", "HTML", "CSS and Sass"],
+    group: "Frameworks",
+    items: ["React", "Next.js", "Angular", "Redux", "Node.js", "ASP.NET Core (.NET 9)"],
   },
   {
-    group: "Frontend",
-    items: ["React", "Next.js", "Redux", "Tailwind CSS", "React Bootstrap"],
+    group: "APIs",
+    items: ["REST API design", "Partner integrations", "OAuth 2.0", "JWT"],
   },
   {
-    group: "Backend and AI",
-    items: ["Node.js", "Express", "RESTful APIs", "LangChain", "RAG", "AI Agents", "API Gateway"],
+    group: "AI",
+    items: ["RAG", "Agentic workflows", "MCP", "LangChain", "Microsoft Agent Framework", "Azure Foundry", "Gemini", "Claude Code", "Codex", "GitHub Copilot"],
   },
   {
-    group: "Databases",
-    items: ["MongoDB", "MySQL", "Redis", "Firebase", "Vector DBs"],
+    group: "Azure",
+    items: ["App Service", "AKS", "Key Vault", "Monitor", "Virtual networks", "Azure DevOps"],
   },
   {
-    group: "Cloud and DevOps",
-    items: ["AWS (S3, Lambda, IAM)", "Azure", "Docker", "CodePipeline", "GitHub Actions", "Vercel"],
+    group: "AWS",
+    items: ["Lambda", "API Gateway", "S3", "CodePipeline", "EC2", "EKS", "ECR", "VPC"],
   },
-  {
-    group: "Testing and tools",
-    items: ["Jest", "React Testing Library", "Git", "Webpack"],
-  },
-  {
-    group: "AI coding tools",
-    items: ["Claude Code", "Copilot", "Codex", "Cursor"],
-  },
+  { group: "Delivery", items: ["GitHub Actions", "Terraform", "Docker", "Kubernetes"] },
+  { group: "Data", items: ["PostgreSQL", "SQL Server", "MongoDB", "Redis", "Vector databases"] },
+  { group: "Testing", items: ["Jest", "React Testing Library", "NUnit"] },
 ];
 
 export const education = {
-  degree: "Bachelor of IT, Software Development",
-  school: "Federation University, Sydney",
-  certifications: [
-    "Microsoft: Generative AI",
-    "AWS: Creating a serverless app using React",
-    "AWS: Building dynamic websites using Lambda",
-  ],
+  degree: "Bachelor of Information Technology (Software Development)",
+  school: "Federation University Australia, Sydney",
+  certifications: ["Microsoft Certified: Azure AI Fundamentals (AI-900), 2024"],
 };
 
 export const mortgageIQ = {

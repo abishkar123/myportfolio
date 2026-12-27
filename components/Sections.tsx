@@ -31,7 +31,7 @@ export function Hero() {
             Abishkar Rai builds AI agents that know when to ask a human.
           </h1>
           <p className="mt-6 max-w-[58ch] text-lg text-ink-muted sm:text-xl">
-            I&apos;m a software engineer at Mortgage House in Sydney. This is a map of MortgageIQ, a
+            I&apos;m a software and DevOps engineer at Mortgage House in Sydney. This is a map of MortgageIQ, a
             multi-agent system I built to answer home loan questions.
           </p>
         </div>
@@ -123,7 +123,7 @@ export function Experience() {
         <ol className="mt-12">
           {experience.map((job, i) => (
             <li
-              key={job.company}
+              key={job.period}
               className="relative pb-14 pl-12 last:pb-0 lg:grid lg:grid-cols-[4fr_7fr] lg:gap-12"
             >
               {i < experience.length - 1 && (
@@ -163,14 +163,12 @@ export function About() {
         <h2 className={heading}>About me</h2>
         <div className="mt-8 max-w-[60ch] space-y-5 text-lg">
           <p>
-            I&apos;ve worked as a full-stack developer for more than three years, on real estate
-            platforms, education software and AI tools. I&apos;m comfortable anywhere from a React
-            interface to the APIs and cloud services behind it.
+            I work in FinTech lending, on the APIs, partner integrations and release pipelines
+            behind a loan platform, and on the AI agent its credit assessors use.
           </p>
           <p>
-            Lately most of my work has been in AI: retrieval apps, customer service agents, and
-            automation that saves teams time. I care about performance, clear architecture, and code
-            reviews that help the whole team.
+            I care most about reliability, security and automation: shorter release cycles, stronger
+            authentication, and AI that takes manual work out of regulated systems.
           </p>
         </div>
         <h3 className="mt-10 text-xl font-extrabold">Education and certifications</h3>
