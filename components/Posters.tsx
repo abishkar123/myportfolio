@@ -1,3 +1,5 @@
+import { Kangaroo, Penguin, WhaleTail } from "./Animals";
+
 // Travel-poster art for each project. All draw into a 400 x 420 box.
 
 /** A lighthouse beam checking film frames as they pass. */
@@ -24,6 +26,9 @@ export function LighthousePoster() {
       <rect x="78" y="132" width="68" height="10" fill="#fffaf0" />
       <rect x="92" y="102" width="40" height="30" fill="#ffc23d" />
       <path d="M84,102 H140 L112,74 Z" fill="#dc2b45" />
+      <g transform="translate(286 268) scale(.85)">
+        <WhaleTail fill="#7650c9" />
+      </g>
       <path d="M0,372 Q50,356 100,372 T200,372 T300,372 T400,372 V420 H0 Z" fill="#0b6c8a" />
     </svg>
   );
@@ -41,6 +46,9 @@ export function PaperBoatPoster() {
       <path d="M200,110 L292,300 H200 Z" fill="#e9dcc6" />
       <g stroke="#1d1548" strokeWidth="5" strokeLinecap="round">
         <path d="M184,190 H192 M172,212 H191 M161,234 H189 M150,256 H190" />
+      </g>
+      <g transform="translate(264 206) scale(.72)">
+        <Penguin />
       </g>
       <path d="M44,272 L200,300 L356,272 L298,356 H102 Z" fill="#fffaf0" />
       <path d="M200,300 L356,272 L298,356 H200 Z" fill="#e9dcc6" />
@@ -61,6 +69,9 @@ export function TextSunsetPoster() {
       <circle cx="200" cy="218" r="176" fill="#ffd977" />
       <circle cx="200" cy="218" r="116" fill="#dc2b45" />
       <path d="M0,218 V176 Q50,150 96,190 L130,218 Z M400,218 V160 Q340,146 306,218 Z" fill="#1d1548" />
+      <g transform="translate(22 92) scale(.72)">
+        <Kangaroo fill="#1d1548" belly="#1d1548" />
+      </g>
       <rect y="218" width="400" height="202" fill="#0b6c8a" />
       {rows.map((row, r) => {
         const total = row.reduce((a, b) => a + b, 0) + (row.length - 1) * 12;
